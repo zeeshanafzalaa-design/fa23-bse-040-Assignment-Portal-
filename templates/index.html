@@ -1,0 +1,16 @@
+<!doctype html>
+<title>Assignment Submission Portal</title>
+<h1>Assignment Submission Portal</h1>
+{% if message %}<p style="color:green">{{ message }}</p>{% endif %}
+{% for e in errors %}<p style="color:red">{{ e }}</p>{% endfor %}
+<form method="post">
+  <p><label>Student name <input name="name"></label></p>
+  <p><label>Registration number <input name="reg_no"></label></p>
+  <p><label>Assignment title <input name="title"></label></p>
+  <p><label>Submission URL <input name="url"></label></p>
+  <button type="submit">Submit</button>
+</form>
+<h2>Saved submissions</h2>
+<ul>{% for s in submissions %}
+  <li>{{ s.name }} ({{ s.reg_no }}) - {{ s.title }} - <a href="{{ s.url }}">{{ s.url }}</a></li>
+{% else %}<li>No submissions yet.</li>{% endfor %}</ul>
